@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap;
 
-select plan(3);
+select plan(5);
 
 set local role anon;
 
@@ -25,6 +25,20 @@ select throws_ok(
   '42501',
   null,
   'anon tidak bisa memanggil validate_wallet_rule_refs'
+);
+
+select throws_ok(
+  $$ select public.validate_budget_refs() $$,
+  '42501',
+  null,
+  'anon tidak bisa memanggil validate_budget_refs'
+);
+
+select throws_ok(
+  $$ select public.validate_recurring_rule_refs() $$,
+  '42501',
+  null,
+  'anon tidak bisa memanggil validate_recurring_rule_refs'
 );
 
 select * from finish();
