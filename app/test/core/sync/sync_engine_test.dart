@@ -229,6 +229,18 @@ class FakeEdgeClient implements EdgeClient {
 
   @override
   Future<List<RemoteWalletTransfer>> pullWalletTransfers() async => const [];
+
+  @override
+  Future<void> pushBudgets(List<RemoteBudget> budgets) async {}
+
+  @override
+  Future<List<RemoteBudget>> pullBudgets() async => const [];
+
+  @override
+  Future<void> deleteBudget({
+    required String categoryId,
+    required DateTime month,
+  }) async {}
 }
 
 class FakeConnectivity implements ConnectivityService {

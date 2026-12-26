@@ -42,4 +42,13 @@ abstract class EdgeClient {
   Future<Set<String>> pushWalletTransfers(List<RemoteWalletTransfer> transfers);
 
   Future<List<RemoteWalletTransfer>> pullWalletTransfers();
+
+  Future<void> pushBudgets(List<RemoteBudget> budgets);
+
+  Future<List<RemoteBudget>> pullBudgets();
+
+  Future<void> deleteBudget({
+    required String categoryId,
+    required DateTime month,
+  });
 }

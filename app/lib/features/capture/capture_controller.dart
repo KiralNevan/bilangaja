@@ -11,6 +11,7 @@ import '../../core/parser/category_matcher.dart';
 import '../../core/parser/wallet_matcher.dart';
 import '../../core/sync/sync_providers.dart';
 import '../../core/widgets/widget_service.dart';
+import '../budget/budget_alert_controller.dart';
 import '../notifications/reminder_service.dart';
 
 class CaptureViewState {
@@ -128,6 +129,14 @@ class CaptureController extends Notifier<CaptureViewState> {
         );
       }
       await database.transactionDao.insertAll(rows);
+      try {
+        final inserted = await database.transactionDao.rowsByClientId(clientId);
+        await ref
+            .read(budgetAlertControllerProvider.notifier)
+            .evaluateTransactions(inserted);
+      } catch (_) {
+        // Evaluasi banner anggaran tidak boleh menggagalkan penyimpanan.
+      }
       unawaited(ref.read(widgetServiceProvider).refreshToday());
       unawaited(ref.read(reminderServiceProvider).onCapture(now));
       // Simpan lokal dulu supaya UI langsung responsif. Sinkronisasi/AI

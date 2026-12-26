@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../db/tables/budgets.dart';
 import 'edge_client.dart';
 import 'sync_models.dart';
 
@@ -271,6 +272,53 @@ class SupabaseEdgeClient implements EdgeClient {
           ),
         )
         .toList();
+  }
+
+  @override
+  Future<void> pushBudgets(List<RemoteBudget> budgets) async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null || budgets.isEmpty) return;
+    await _client
+        .from('budgets')
+        .upsert(
+          budgets
+              .map(
+                (budget) => {
+                  'category_id': budget.categoryId,
+                  'month': budgetMonthDate(budget.month),
+                  'limit_amount': budget.limitAmount,
+                },
+              )
+              .toList(),
+          onConflict: 'user_id,category_id,month',
+        );
+  }
+
+  @override
+  Future<List<RemoteBudget>> pullBudgets() async {
+    final rows = await _client
+        .from('budgets')
+        .select('category_id,month,limit_amount,created_at,updated_at')
+        .order('month', ascending: true);
+    return (rows as List<dynamic>)
+        .map(
+          (row) => RemoteBudget.fromMap(Map<String, dynamic>.from(row as Map)),
+        )
+        .toList();
+  }
+
+  @override
+  Future<void> deleteBudget({
+    required String categoryId,
+    required DateTime month,
+  }) async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
+    await _client
+        .from('budgets')
+        .delete()
+        .eq('category_id', categoryId)
+        .eq('month', budgetMonthDate(month));
   }
 
   Map<String, dynamic> _asMap(dynamic value) {
