@@ -44,7 +44,8 @@
 - Simbol crash disimpan di `~/.bilangaja/symbols/0.1.0-beta.3` (beta.2 juga
   diarsipkan di `~/.bilangaja/symbols/0.1.0-beta.2`).
 - Asset release GitHub terunggah dan cocok dengan file lokal.
-- Uji manual di HP terhadap beta.3: **pending pengguna**.
+- Uji manual di HP terhadap beta.3: **lulus oleh pengguna (2026-12-26)** —
+  pengguna menyatakan hasil pengecekan aman.
 
 ## v0.1.0-beta.2 (2026-12-26)
 
@@ -87,8 +88,8 @@
   versionName `0.1.0-beta.2`, label `BilangAja`.
 - String URL privacy di `libapp.so`: URL baru ada, URL lama tidak ada.
 - Asset release GitHub terunggah dan cocok dengan file lokal.
-- Uji manual di HP terhadap beta.2: **pending pengguna** (install/update dari
-  beta.1, coba koreksi dompet → dialog selalu, cek tautan privasi).
+- Uji manual di HP terhadap beta.2: digantikan beta.3; pengguna sudah
+  mengecek beta.3 dan menyatakan aman (2026-12-26).
 
 ## v0.1.0-beta.1 (2026-12-12)
 
