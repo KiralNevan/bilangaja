@@ -14,6 +14,7 @@ import '../../../core/widgets/error_banner.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/widget_service.dart';
+import '../budget/budget_alert_controller.dart';
 import 'amount_input_formatter.dart';
 import 'category_learning.dart';
 import 'transaction_providers.dart';
@@ -145,6 +146,16 @@ class _TransactionDetailSheetState
       }
       if (walletChanged) {
         await analytics.capture('wallet_changed');
+      }
+      try {
+        final saved = await database.transactionDao.byId(widget.transaction.id);
+        if (saved != null) {
+          await ref
+              .read(budgetAlertControllerProvider.notifier)
+              .evaluateTransactions([saved]);
+        }
+      } catch (_) {
+        // Evaluasi banner anggaran tidak boleh menggagalkan edit.
       }
 
       if (!mounted) return;

@@ -17,7 +17,9 @@ Maskot: **Aja**. Wordmark: `bilangaja.com`.
 - **Produksi Supabase**: project `bilangaja` (`ap-southeast-1`); migrasi,
   Edge Functions, dan RLS sudah diterapkan.
 - **Play Console** menunggu biaya developer $25.
-- **V1.1 belum dimulai** (menunggu gate rilis MVP).
+- **V1.1 berjalan:** migrasi schema V1.1 (V11.0) selesai dan F9 Anggaran per
+  kategori sudah diimplementasikan dengan test otomatis; menunggu uji manual
+  perangkat dan rilis berikutnya.
 
 ## Fitur utama
 

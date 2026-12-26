@@ -244,6 +244,9 @@ class TestEdgeClient implements EdgeClient {
   List<RemoteMerchantRule> rules = [];
   List<RemoteWalletRule> pushedWalletRules = [];
   List<RemoteWalletRule> walletRules = [];
+  List<RemoteBudget> pushedBudgets = [];
+  List<RemoteBudget> budgets = [];
+  List<RemoteBudget> deletedBudgets = [];
   List<RemoteCategoryEdit> pushedCategories = [];
   List<RemoteWalletEdit> pushedWallets = [];
   List<RemoteWalletTransfer> pushedTransfers = [];
@@ -316,6 +319,30 @@ class TestEdgeClient implements EdgeClient {
   @override
   Future<List<RemoteWalletTransfer>> pullWalletTransfers() async {
     return pullTransfers;
+  }
+
+  @override
+  Future<void> pushBudgets(List<RemoteBudget> budgets) async {
+    pushedBudgets.addAll(budgets);
+  }
+
+  @override
+  Future<List<RemoteBudget>> pullBudgets() async => budgets;
+
+  @override
+  Future<void> deleteBudget({
+    required String categoryId,
+    required DateTime month,
+  }) async {
+    deletedBudgets.add(
+      RemoteBudget(
+        categoryId: categoryId,
+        month: month,
+        limitAmount: 0,
+        createdAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+        updatedAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+      ),
+    );
   }
 }
 

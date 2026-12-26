@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../../features/budget/budget_screen.dart';
 import '../../features/capture/capture_screen.dart';
 import '../../features/onboarding/auth_callback_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
@@ -75,6 +76,10 @@ final appRouter = GoRouter(
         GoRoute(
           path: '/categories',
           builder: (context, state) => const CategoryManagementScreen(),
+        ),
+        GoRoute(
+          path: '/budgets',
+          builder: (context, state) => const BudgetScreen(),
         ),
       ],
     ),

@@ -15,6 +15,7 @@ import '../../core/theme/spacing.dart';
 import '../../core/widgets/error_banner.dart';
 import '../../core/widgets/llm_consent_sheet.dart';
 import '../../core/widgets/money_text.dart';
+import '../budget/budget_alert_controller.dart';
 import '../onboarding/upgrade_account_sheet.dart';
 import '../transactions/widgets/transaction_history_list.dart';
 import 'capture_controller.dart';
@@ -145,6 +146,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
   @override
   Widget build(BuildContext context) {
     final captureState = ref.watch(captureControllerProvider);
+    final budgetBanner = ref.watch(budgetAlertControllerProvider);
     final syncStatus = ref.watch(syncEngineProvider).status;
     ref.listen(captureIntentProvider, (previous, next) {
       if (next != null) _handleIntent(next);
@@ -173,6 +175,22 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
             ),
             child: TodayTotalCard(),
           ),
+          if (budgetBanner != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                0,
+              ),
+              child: _BudgetBannerCard(
+                message: budgetBanner.message,
+                onView: () {
+                  ref.read(budgetAlertControllerProvider.notifier).dismiss();
+                  context.go('/budgets');
+                },
+              ),
+            ),
           if (captureState.error != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(
@@ -249,6 +267,47 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _BudgetBannerCard extends StatelessWidget {
+  const _BudgetBannerCard({required this.message, required this.onView});
+
+  final String message;
+  final VoidCallback onView;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Material(
+      color: scheme.tertiaryContainer.withValues(alpha: 0.9),
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.only(
+          left: AppSpacing.md,
+          right: AppSpacing.xs,
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.savings_outlined, color: scheme.onTertiaryContainer),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                child: Text(
+                  message,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onTertiaryContainer,
+                  ),
+                ),
+              ),
+            ),
+            TextButton(onPressed: onView, child: const Text('Lihat')),
+          ],
+        ),
       ),
     );
   }

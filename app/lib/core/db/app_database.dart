@@ -5,6 +5,7 @@ import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import 'daos/budget_dao.dart';
 import 'daos/category_dao.dart';
 import 'daos/merchant_rule_dao.dart';
 import 'daos/outbox_dao.dart';
@@ -14,6 +15,8 @@ import 'daos/transaction_dao.dart';
 import 'daos/wallet_dao.dart';
 import 'daos/wallet_rule_dao.dart';
 import 'daos/wallet_transfer_dao.dart';
+import 'tables/budget_alerts.dart';
+import 'tables/budgets.dart';
 import 'tables/categories.dart';
 import 'tables/merchant_rules.dart';
 import 'tables/pending_captures.dart';
@@ -37,6 +40,8 @@ part 'app_database.g.dart';
     SyncOutbox,
     WalletTransfers,
     WalletRules,
+    Budgets,
+    BudgetAlerts,
   ],
   daos: [
     TransactionDao,
@@ -44,6 +49,7 @@ part 'app_database.g.dart';
     CategoryDao,
     MerchantRuleDao,
     WalletRuleDao,
+    BudgetDao,
     PendingCaptureDao,
     SyncMetaDao,
     OutboxDao,
@@ -56,12 +62,14 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   /// Menghapus seluruh data lokal setelah akun dihapus di server.
   /// Urutan mengikuti foreign key: anak dulu, induk belakangan.
   Future<void> wipeAllData() async {
     await batch((batch) {
+      batch.deleteAll(budgetAlerts);
+      batch.deleteAll(budgets);
       batch.deleteAll(merchantRules);
       batch.deleteAll(walletRules);
       batch.deleteAll(walletTransfers);
@@ -93,6 +101,10 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 5) {
         await m.createTable(walletRules);
+      }
+      if (from < 6) {
+        await m.createTable(budgets);
+        await m.createTable(budgetAlerts);
       }
     },
     beforeOpen: (details) async {

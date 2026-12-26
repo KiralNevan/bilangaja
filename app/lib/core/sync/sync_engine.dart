@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 
 import '../db/app_database.dart';
+import '../db/tables/budgets.dart';
 import 'connectivity_service.dart';
 import 'edge_client.dart';
 import 'sync_models.dart';
@@ -55,11 +56,13 @@ class SyncEngine {
       await pushCategoryEdits();
       await pushWalletEdits();
       await pushWalletTransfers();
+      await pushBudgets();
       await pullChanges();
       await pullWalletTransfers();
       await pullReferenceData();
       await pullMerchantRules();
       await pullWalletRules();
+      await pullBudgets();
     } catch (error) {
       if (kDebugMode) debugPrint('sync failed: $error');
       _emit(SyncStatus.error);
@@ -465,6 +468,73 @@ class SyncEngine {
       }
     } catch (error) {
       if (kDebugMode) debugPrint('pullWalletTransfers failed: $error');
+      _emit(SyncStatus.error);
+    }
+  }
+
+  Future<void> pushBudgets() async {
+    if (!await _isOnline()) return;
+
+    _emit(SyncStatus.syncing);
+    try {
+      final rows = await db.budgetDao.pending();
+      if (rows.isNotEmpty) {
+        final active = rows.where((row) => row.deletedAt == null).toList();
+        final deleted = rows.where((row) => row.deletedAt != null).toList();
+        if (active.isNotEmpty) {
+          await api.pushBudgets(
+            active
+                .map(
+                  (row) => RemoteBudget(
+                    categoryId: row.categoryId,
+                    month: budgetMonthKey(row.month),
+                    limitAmount: row.limitAmount,
+                    createdAt: row.createdAt,
+                    updatedAt: row.updatedAt,
+                  ),
+                )
+                .toList(),
+          );
+          for (final row in active) {
+            await db.budgetDao.markSynced(row.categoryId, row.month);
+          }
+        }
+        for (final row in deleted) {
+          await api.deleteBudget(
+            categoryId: row.categoryId,
+            month: budgetMonthKey(row.month),
+          );
+          await db.budgetDao.markSynced(row.categoryId, row.month);
+        }
+      }
+      _emit(SyncStatus.idle);
+    } catch (error) {
+      if (kDebugMode) debugPrint('pushBudgets failed: $error');
+      _emit(SyncStatus.error);
+    }
+  }
+
+  Future<void> pullBudgets() async {
+    if (!await _isOnline()) return;
+
+    try {
+      final rows = await api.pullBudgets();
+      await db.budgetDao.applyServerRows(
+        rows
+            .map(
+              (row) => BudgetsCompanion.insert(
+                categoryId: row.categoryId,
+                month: budgetMonthKey(row.month),
+                limitAmount: row.limitAmount,
+                createdAt: row.createdAt,
+                updatedAt: row.updatedAt,
+                syncStatus: const Value('synced'),
+              ),
+            )
+            .toList(),
+      );
+    } catch (error) {
+      if (kDebugMode) debugPrint('pullBudgets failed: $error');
       _emit(SyncStatus.error);
     }
   }

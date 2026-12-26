@@ -7,6 +7,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:timezone/data/latest.dart' as tz;
 
 import 'helpers/fakes.dart';
@@ -26,7 +27,10 @@ Widget _app(AppDatabase database) {
 }
 
 void main() {
-  setUpAll(tz.initializeTimeZones);
+  setUpAll(() async {
+    tz.initializeTimeZones();
+    await initializeDateFormatting('id_ID');
+  });
 
   testWidgets('shell membuka tab catat dan ringkasan', (tester) async {
     final database = AppDatabase.forTesting(NativeDatabase.memory());
@@ -69,7 +73,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 10));
   });
 
-  testWidgets('footer 4 tab tetap terbaca di layar 360 px', (tester) async {
+  testWidgets('footer 5 tab tetap terbaca di layar 360 px', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -82,6 +86,7 @@ void main() {
     expect(find.text('Ringkasan'), findsWidgets);
     expect(find.text('Dompet'), findsWidgets);
     expect(find.text('Kategori'), findsWidgets);
+    expect(find.text('Anggaran'), findsWidgets);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 10));
@@ -100,6 +105,11 @@ void main() {
     await tester.tap(find.text('Kategori'));
     await tester.pumpAndSettle();
     expect(find.text('Tambah kategori'), findsOneWidget);
+
+    await tester.tap(find.text('Anggaran'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tambah anggaran'), findsOneWidget);
+    expect(find.text('Belum ada anggaran'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 10));

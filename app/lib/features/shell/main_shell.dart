@@ -38,13 +38,16 @@ class _MainShellState extends ConsumerState<MainShell> {
     final isSummary = location.startsWith('/summary');
     final isWallets = location.startsWith('/wallets');
     final isCategories = location.startsWith('/categories');
-    final isManagedTab = isWallets || isCategories;
+    final isBudgets = location.startsWith('/budgets');
+    final isManagedTab = isWallets || isCategories || isBudgets;
     final selectedIndex = isSummary
         ? 1
         : isWallets
         ? 2
         : isCategories
         ? 3
+        : isBudgets
+        ? 4
         : 0;
 
     return Scaffold(
@@ -84,7 +87,8 @@ class _MainShellState extends ConsumerState<MainShell> {
                 0 => '/capture',
                 1 => '/summary',
                 2 => '/wallets',
-                _ => '/categories',
+                3 => '/categories',
+                _ => '/budgets',
               });
             },
             destinations: const [
@@ -107,6 +111,11 @@ class _MainShellState extends ConsumerState<MainShell> {
                 icon: Icon(Icons.category_outlined),
                 selectedIcon: Icon(Icons.category),
                 label: 'Kategori',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.pie_chart_outline),
+                selectedIcon: Icon(Icons.pie_chart),
+                label: 'Anggaran',
               ),
             ],
           ),

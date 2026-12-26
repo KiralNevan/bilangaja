@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../db/tables/budgets.dart';
+
 class CategoryCandidate {
   const CategoryCandidate({required this.id, required this.name});
 
@@ -289,6 +291,33 @@ class RemoteWalletRule {
     return RemoteWalletRule(
       pattern: map['pattern'] as String,
       walletId: map['wallet_id'] as String,
+    );
+  }
+}
+
+class RemoteBudget {
+  const RemoteBudget({
+    required this.categoryId,
+    required this.month,
+    required this.limitAmount,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  final String categoryId;
+  final DateTime month;
+  final int limitAmount;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  factory RemoteBudget.fromMap(Map<String, dynamic> map) {
+    final parsedMonth = DateTime.parse(map['month'] as String);
+    return RemoteBudget(
+      categoryId: map['category_id'] as String,
+      month: budgetMonthKey(parsedMonth),
+      limitAmount: (map['limit_amount'] as num).toInt(),
+      createdAt: DateTime.parse(map['created_at'] as String),
+      updatedAt: DateTime.parse(map['updated_at'] as String),
     );
   }
 }
