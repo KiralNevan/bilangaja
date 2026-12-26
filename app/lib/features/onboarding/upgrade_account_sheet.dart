@@ -217,7 +217,7 @@ class _UpgradeAccountSheetState extends ConsumerState<UpgradeAccountSheet> {
         const SizedBox(height: AppSpacing.lg),
         Text(
           'Selesaikan proses di browser, lalu kembali ke aplikasi. '
-          'Kalau belum berubah, buka Profil > Tautkan akun.',
+          'Kalau belum berubah, buka Pengaturan > Profil, lalu Tautkan.',
           style: muted,
         ),
         const SizedBox(height: AppSpacing.xl),

@@ -48,9 +48,9 @@ class _AuthCallbackScreenState extends ConsumerState<AuthCallbackScreen> {
           icon: Icons.link_off,
           title: 'Belum bisa menautkan akun',
           message:
-              'Proses login belum selesai. Coba lagi dari Profil > Tautkan.',
+              'Proses login belum selesai. Coba lagi dari Pengaturan > Profil.',
           action: PrimaryButton(
-            label: 'Kembali ke Profil',
+            label: 'Kembali ke Pengaturan',
             onPressed: () => context.go('/settings'),
           ),
         ),
@@ -74,8 +74,8 @@ class _AuthCallbackScreenState extends ConsumerState<AuthCallbackScreen> {
               Text(
                 'Sebentar, akunmu sedang ditautkan.',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),

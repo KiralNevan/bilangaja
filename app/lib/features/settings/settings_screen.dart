@@ -10,6 +10,7 @@ import '../../core/theme/glass.dart';
 import '../../core/theme/spacing.dart';
 import '../../core/widgets/widget_service.dart';
 import '../notifications/reminder_service.dart';
+import '../onboarding/upgrade_account_sheet.dart';
 import 'privacy_tiles.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -19,6 +20,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(bootstrapProvider).value;
     final profile = data?.profile;
+    final isAnonymous = data?.session.isAnonymous ?? true;
     final appearance =
         ref.watch(appearanceProvider).value ?? AppAppearance.light;
     final theme = Theme.of(context);
@@ -28,6 +30,26 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
+          ListTile(
+            key: const ValueKey('settings-profile'),
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              isAnonymous ? Icons.person_outline : Icons.verified_user_outlined,
+            ),
+            title: const Text('Profil'),
+            subtitle: Text(isAnonymous ? 'Akun anonim' : 'Akun tertaut'),
+            trailing: isAnonymous
+                ? TextButton(
+                    onPressed: () => showUpgradeAccountSheet(context),
+                    child: const Text('Tautkan'),
+                  )
+                : Icon(
+                    Icons.check_circle_outline,
+                    color: theme.colorScheme.tertiary,
+                  ),
+            onTap: isAnonymous ? () => showUpgradeAccountSheet(context) : null,
+          ),
+          const Divider(),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.record_voice_over_outlined),

@@ -141,15 +141,15 @@ class _ProfileCard extends StatelessWidget {
                   isAnonymous ? 'Akun anonim' : 'Akun tertaut',
                   style: theme.textTheme.titleMedium,
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  isAnonymous
-                      ? 'Tautkan supaya data aman kalau ganti HP.'
-                      : 'Data bisa dipakai di perangkat lain.',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
+                if (isAnonymous) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    'Tautkan supaya data aman kalau ganti HP.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

@@ -46,7 +46,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 10));
   });
 
-  testWidgets('gear membuka pengaturan terpisah dari profil', (tester) async {
+  testWidgets('gear membuka pengaturan dengan menu Profil paling atas', (
+    tester,
+  ) async {
     final database = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(database.close);
     await tester.pumpWidget(_app(database));
@@ -56,9 +58,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Pengaturan'), findsOneWidget);
+    expect(find.text('Profil'), findsOneWidget);
+    expect(find.text('Akun anonim'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Kunci aplikasi'), 300);
     expect(find.text('Kunci aplikasi'), findsOneWidget);
-    expect(find.text('Akun anonim'), findsNothing);
     expect(find.text('Dompet'), findsNothing);
     expect(find.text('Kategori'), findsNothing);
 
