@@ -6,7 +6,7 @@ const baseUrl = Deno.env.get("SUPABASE_URL") ?? "http://127.0.0.1:54321";
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
 if (!anonKey) throw new Error("SUPABASE_ANON_KEY belum diisi.");
 
-const redirectTo = "catat://login-callback";
+const redirectTo = "bilangaja://login-callback";
 const authHeaders = {
   "apikey": anonKey,
   "content-type": "application/json",
