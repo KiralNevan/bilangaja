@@ -927,5 +927,13 @@ tanpa regresi RLS/prompt injection.
 - **Distribusi beta gratis:** GitHub pre-release `v0.1.0-beta.1` (APK +
   checksum) dibuat 2026-12-12; Play Console $25 ditunda. Detail:
   `docs/test-reports/beta-release.md`.
+- **Beta.2 (2026-12-26):** clean build dari `main` `841be37` — versi
+  `0.1.0-beta.2` (versionCode 2), package `com.bilangaja.app`, APK 73,4 MB,
+  SHA-256 `ed7e6edc825c717b3bc1f95af2efa8afe9ff11ce238fe8c4e357d1cc2f5770ee`,
+  signer `CN=bilangaja.com` (cert SHA-256 sama), URL privacy baru
+  terverifikasi di `libapp.so`; release pre-release
+  https://github.com/KiralNevan/bilangaja/releases/tag/v0.1.0-beta.2.
+  Berisi wallet rules, parse-v4, migrasi Drift v4→v5, URL privacy baru.
+  Uji manual HP beta.2 **pending pengguna**.
 - Detail produksi: `docs/test-reports/production-setup.md`.
 
