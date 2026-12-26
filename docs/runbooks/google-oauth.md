@@ -9,7 +9,8 @@ Dokumen ini untuk mengaktifkan login Google di Supabase lokal dan produksi.
 3. Buat **OAuth client ID** dengan tipe **Web application**.
 4. Tambahkan **Authorized redirect URI**:
    - Lokal: `http://127.0.0.1:54321/auth/v1/callback`
-   - Produksi: `https://<project-ref>.supabase.co/auth/v1/callback`
+   - Produksi: `https://kscsgrhtwyfqwjasbrsi.supabase.co/auth/v1/callback`
+     (sudah ditambahkan dan diverifikasi 2026-12-26)
 5. Simpan **Client ID** dan **Client Secret**.
 
 ## 2. Supabase lokal
@@ -33,7 +34,7 @@ Config `supabase/config.jsonc` sudah:
 - `enable_anonymous_sign_ins = true`
 - `enable_manual_linking = true`
 - provider Google aktif dengan env di atas
-- redirect tambahan `catat://login-callback`
+- redirect tambahan `bilangaja://login-callback`
 
 ## 3. Supabase hosted
 
@@ -41,7 +42,8 @@ Di dashboard Supabase:
 
 1. **Authentication → Providers → Google**.
 2. Masukkan Client ID dan Client Secret yang sama.
-3. Tambahkan redirect URL aplikasi `catat://login-callback` dan callback Supabase.
+3. Tambahkan redirect URL aplikasi `bilangaja://login-callback` dan callback
+   Supabase di allow-list Auth.
 4. Pastikan **Anonymous Sign-Ins** dan **Manual Linking** aktif.
 
 ## 4. Uji
@@ -62,3 +64,16 @@ deno run --allow-env --allow-net scripts/google-oauth-smoke.ts
 Script ini memastikan sign-in dan link-identity menghasilkan redirect ke `accounts.google.com` dengan `client_id`/`redirect_uri` benar. Konsen login Google tetap perlu dilakukan manual di browser.
 
 Catatan: Google OAuth end-to-end hanya bisa diuji setelah Client ID/Secret asli terpasang. Tanpa itu, tombol Google akan menampilkan pesan konfigurasi.
+
+## 5. Verifikasi produksi (2026-12-26)
+
+- Endpoint `https://kscsgrhtwyfqwjasbrsi.supabase.co/auth/v1/authorize?provider=google&redirect_to=bilangaja%3A%2F%2Flogin-callback`
+  (dengan publishable/anon key) mengembalikan redirect `302` ke
+  `accounts.google.com` yang berakhir di halaman **Sign in - Google Accounts**
+  (HTTP 200), **tanpa** `redirect_uri_mismatch`.
+- Artinya redirect URI
+  `https://kscsgrhtwyfqwjasbrsi.supabase.co/auth/v1/callback` sudah terdaftar
+  di Google Cloud Console dan provider Google Supabase berfungsi sampai tahap
+  login. Penyelesaian login akun Google tetap manual di browser perangkat.
+- Sisa aksi Auth yang belum terverifikasi: **leaked password protection**
+  (aktifkan di Supabase Dashboard → Authentication → Attack Protection).

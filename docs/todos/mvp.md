@@ -919,8 +919,11 @@ tanpa regresi RLS/prompt injection.
   (CN `bilangaja.com`); `prod.local.json` memakai publishable key.
 - Legacy `anon`/`service_role` disabled; legacy JWT secret revoked;
   functions memakai env publishable/secret baru dan sudah diuji ulang.
-- Sisa: redirect URI Google Cloud, Sentry/PostHog, Play Console + closed
-  testing, regression rilis.
+- Google OAuth redirect URI terverifikasi 2026-12-26: endpoint authorize
+  produksi redirect ke halaman Sign in Google (HTTP 200) tanpa
+  `redirect_uri_mismatch`.
+- Sisa: leaked password protection (Supabase Auth), Sentry/PostHog, Play
+  Console + closed testing, regression rilis/beta.2.
 - **Distribusi beta gratis:** GitHub pre-release `v0.1.0-beta.1` (APK +
   checksum) dibuat 2026-12-12; Play Console $25 ditunda. Detail:
   `docs/test-reports/beta-release.md`.

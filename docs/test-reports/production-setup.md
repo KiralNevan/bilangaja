@@ -70,9 +70,11 @@ konfigurasi eksternal masih menunggu akun pengguna.
    generate JWT secret baru (atau roll secret key) sebelum rilis.
    Aplikasi memakai **publishable key**, jadi tidak perlu rebuild hanya
    karena rotasi legacy anon/service key; verifikasi ulang setelah rotasi.
-2. **Google Cloud Console**: tambahkan redirect URI
-   `https://kscsgrhtwyfqwjasbrsi.supabase.co/auth/v1/callback` ke OAuth
-   client Google. Tanpa ini tombol **Tautkan** gagal.
+2. **Google Cloud Console** ✅ (2026-12-26): redirect URI
+   `https://kscsgrhtwyfqwjasbrsi.supabase.co/auth/v1/callback` sudah terdaftar.
+   Verifikasi: endpoint authorize produksi redirect ke halaman *Sign in -
+   Google Accounts* (HTTP 200) tanpa `redirect_uri_mismatch`. Detail:
+   `docs/runbooks/google-oauth.md`.
 3. **Sentry/PostHog**: isi DSN/key di `prod.local.json` lalu rebuild AAB
    bila observability ingin aktif saat closed testing.
 4. **Play Console**: upload AAB, isi Data safety, content rating, testers.
