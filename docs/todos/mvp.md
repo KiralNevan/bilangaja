@@ -939,5 +939,15 @@ tanpa regresi RLS/prompt injection.
   https://github.com/KiralNevan/bilangaja/releases/tag/v0.1.0-beta.2.
   Berisi wallet rules, parse-v4, migrasi Drift v4→v5, URL privacy baru.
   Uji manual HP beta.2 **pending pengguna**.
+- **Beta.3 (2026-12-26):** clean build dari `main` `ff97a65` — versi
+  `0.1.0-beta.3` (versionCode 3), APK 73,4 MB, SHA-256
+  `d03971771ae9d64b1e36c3bb7bb21d1ed711537c06e4fde5859b79475a93d4ce`,
+  signer `CN=bilangaja.com` (cert sama); membawa tweak UI (hapus teks kartu
+  akun tertaut, menu Profil di atas Pengaturan, copy onboarding/login).
+  Build bersih, analyze bersih, 227 tests passed; string baru terverifikasi
+  di `libapp.so`; simbol diarsipkan di `~/.bilangaja/symbols/0.1.0-beta.3`.
+  Release pre-release
+  https://github.com/KiralNevan/bilangaja/releases/tag/v0.1.0-beta.3;
+  uji manual HP **pending pengguna**.
 - Detail produksi: `docs/test-reports/production-setup.md`.
 

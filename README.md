@@ -12,7 +12,7 @@ Maskot: **Aja**. Wordmark: `bilangaja.com`.
 - **Android MVP selesai**: F0–F8, F15, F18, plus transfer antar dompet manual,
   UX restructure, hardening performa, dan peningkatan LLM kategori/dompet
   Fase 0–4 (belajar rule kategori & dompet dari koreksi user).
-- **Beta gratis**: [v0.1.0-beta.2](https://github.com/KiralNevan/bilangaja/releases/tag/v0.1.0-beta.2)
+- **Beta gratis**: [v0.1.0-beta.3](https://github.com/KiralNevan/bilangaja/releases/tag/v0.1.0-beta.3)
   (APK sideload dari GitHub Releases; belum di Play Store).
 - **Produksi Supabase**: project `bilangaja` (`ap-southeast-1`); migrasi,
   Edge Functions, dan RLS sudah diterapkan.

@@ -1,5 +1,51 @@
 # Beta Releases — GitHub Pre-release
 
+## v0.1.0-beta.3 (2026-12-26)
+
+**Tag:** `v0.1.0-beta.3`
+**URL:** https://github.com/KiralNevan/bilangaja/releases/tag/v0.1.0-beta.3
+**Commit dasar:** `ff97a65` (`main`)
+
+### Artefak
+
+- APK: `bilangaja-0.1.0-beta.3.apk` (73.410.985 byte / 73,4 MB)
+- Checksum: `bilangaja-0.1.0-beta.3.apk.sha256`
+- Package: `com.bilangaja.app`
+- Version: `0.1.0-beta.3` (versionCode `3`)
+- Signer: `CN=bilangaja.com` (release key), APK Signature Scheme v2
+- Certificate SHA-256:
+  `8dd438518b7b33c76b88205104c6b5f710b5bc5dd75fbf2ebf94a8e2bc881191`
+- File SHA-256:
+  `d03971771ae9d64b1e36c3bb7bb21d1ed711537c06e4fde5859b79475a93d4ce`
+
+### Perubahan
+
+- Kartu `Akun tertaut` di Ringkasan tidak lagi menampilkan teks "Data bisa
+  dipakai di perangkat lain.".
+- Menu **Profil** ditambahkan di paling atas Pengaturan (status akun +
+  tombol Tautkan untuk akun anonim; ikon centang untuk akun tertaut).
+- Copy onboarding/login diarahkan ke `Pengaturan > Profil`.
+- Sudah mencakup seluruh isi beta.2 (wallet rules, parse-v4, migrasi Drift
+  v4→v5, URL privacy policy baru).
+
+### Verifikasi build
+
+- `flutter clean` → `flutter pub get` → `dart run build_runner build` →
+  `flutter analyze` (bersih) → `flutter test` (**227 tests passed**).
+- Build: `flutter build apk --release --flavor prod --obfuscate
+  --split-debug-info=build/symbols --dart-define-from-file=env/prod.local.json
+  --build-name=0.1.0-beta.3 --build-number=3`.
+- `apksigner verify`: **Verifies** (v2, 1 signer, cert SHA-256 di atas).
+- `aapt2 dump badging`: package `com.bilangaja.app`, versionCode `3`,
+  versionName `0.1.0-beta.3`, label `BilangAja`.
+- String di `libapp.so`: URL privacy baru ada, URL lama tidak ada; teks
+  "Data bisa dipakai di perangkat lain." tidak ada; copy `Pengaturan > Profil`
+  ada.
+- Simbol crash disimpan di `~/.bilangaja/symbols/0.1.0-beta.3` (beta.2 juga
+  diarsipkan di `~/.bilangaja/symbols/0.1.0-beta.2`).
+- Asset release GitHub terunggah dan cocok dengan file lokal.
+- Uji manual di HP terhadap beta.3: **pending pengguna**.
+
 ## v0.1.0-beta.2 (2026-12-26)
 
 **Tag:** `v0.1.0-beta.2`
