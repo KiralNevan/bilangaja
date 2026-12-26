@@ -208,7 +208,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     mascot: AjaPose.thinking,
                     title: 'Mau diajak ngomong kayak gimana?',
                     subtitle:
-                        'Pilih nada yang paling nyaman. Bisa diubah kapan saja di Profil.',
+                        'Pilih nada yang paling nyaman. Bisa diubah kapan saja di Pengaturan.',
                     onNext: _next,
                     nextLabel: _saving ? 'Menyiapkan…' : 'Mulai bilang',
                     loading: _saving,

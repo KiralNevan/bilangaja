@@ -1,4 +1,5 @@
 import 'package:catat/core/auth/auth_providers.dart';
+import 'package:catat/core/auth/auth_service.dart';
 import 'package:catat/core/auth/bootstrap_controller.dart';
 import 'package:catat/core/db/app_database.dart';
 import 'package:catat/core/sync/sync_providers.dart';
@@ -114,6 +115,41 @@ void main() {
 
     expect(find.text('Akun anonim'), findsOneWidget);
     expect(find.text('Tautkan'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 10));
+  });
+
+  testWidgets('kartu akun tertaut tanpa teks perangkat lain', (tester) async {
+    final container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        clockProvider.overrideWithValue(() => now),
+        summaryTimezoneProvider.overrideWithValue('Asia/Jakarta'),
+        summaryPaydayProvider.overrideWithValue(null),
+        authServiceProvider.overrideWithValue(
+          FakeAuthService(
+            session: const AuthSession(userId: 'fake-user', isAnonymous: false),
+          ),
+        ),
+        profileRepositoryProvider.overrideWithValue(TestProfileRepository()),
+        secureStoreProvider.overrideWithValue(InMemorySecureStore()),
+      ],
+    );
+    addTearDown(container.dispose);
+    await container.read(bootstrapProvider.future);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: Scaffold(body: SummaryScreen())),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Akun tertaut'), findsOneWidget);
+    expect(find.text('Data bisa dipakai di perangkat lain.'), findsNothing);
+    expect(find.text('Tautkan'), findsNothing);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 10));
