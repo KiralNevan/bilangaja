@@ -33,7 +33,7 @@
 **Interfaces:**
 - Produces tabel `budgets`, `recurring_rules`, `billing_events`; kolom `transactions.recurring_rule_id`, `transactions.recurring_due_date`, `profiles.premium_until`.
 
-- [ ] **Step 1: Tulis migrasi**
+- [x] **Step 1: Tulis migrasi** *(termasuk default `user_id = auth.uid()`, check bulan tanggal 1, check pasangan recurring, check nominal)*
 
 ```sql
 create table budgets (
@@ -87,7 +87,7 @@ create trigger trg_recurring_updated before update on recurring_rules
 for each row execute function set_updated_at();
 ```
 
-- [ ] **Step 2: RLS**
+- [x] **Step 2: RLS** *(ditambah trigger `validate_budget_refs` + `validate_recurring_rule_refs` dengan revoke execute)*
 
 ```sql
 alter table budgets enable row level security;
@@ -105,7 +105,7 @@ create policy "own recurring" on recurring_rules for all to authenticated
 revoke all on billing_events from anon, authenticated;
 ```
 
-- [ ] **Step 3: Perluas trigger validasi referensi**
+- [x] **Step 3: Perluas trigger validasi referensi**
 
 ```sql
 create or replace function validate_transaction_refs() returns trigger
@@ -129,17 +129,17 @@ begin
 end $$;
 ```
 
-- [ ] **Step 4: Tulis pgTAP test**
+- [x] **Step 4: Tulis pgTAP test** *(file `013_budgets_test.sql`, `014_recurring_test.sql`, `015_billing_test.sql` karena nomor 010–012 sudah terpakai)*
 
 Test: user A tidak bisa melihat budget user B; recurring rule user B tidak bisa dipakai; unique `(rule_id, due_date)` menolak duplikat; `premium_until` ada.
 
-- [ ] **Step 5: Verifikasi**
+- [x] **Step 5: Verifikasi** *(lokal tanpa Docker; `supabase db reset` + `supabase test db` lulus di CI Database 2026-12-26; produksi di-push + `db lint` bersih)*
 
 ```bash
 supabase db reset && supabase test db
 ```
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit** *(`63a401f feat: add V1.1 schema for budgets, recurring, and billing`)*
 
 ```bash
 git add supabase/migrations supabase/tests

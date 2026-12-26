@@ -8,11 +8,18 @@ konfigurasi eksternal masih menunggu akun pengguna.
 ## Yang sudah dikerjakan
 
 - Project Supabase cloud baru dibuat (bukan mencampur project `monseeva`).
-- 10 migrasi diterapkan lewat `supabase db push`:
+- 11 migrasi diterapkan lewat `supabase db push`:
   init, RLS, functions, merchant pattern, hardening, wallet transfers,
   client-owned defaults, function grants, metadata `llm_requests`
-  (`20261218000100`), dan `wallet_rules` belajar koreksi dompet
-  (`20261219000100`, 2026-12-18).
+  (`20261218000100`), `wallet_rules` belajar koreksi dompet
+  (`20261219000100`, 2026-12-18), dan schema V1.1 `budgets`,
+  `recurring_rules`, `transactions.recurring_*`, `profiles.premium_until`,
+  `billing_events` (`20270101000100`, 2026-12-26).
+  - Catatan: staging project belum tersedia; migrasi V1.1 additive ini
+    diterapkan langsung ke produksi setelah CI Database (pgTAP) hijau.
+  - `supabase db lint --remote --level error`: No schema errors found.
+  - Regresi live eval setelah migrasi: 123/123 kategori/dompet/kind,
+    fallback `llm_unavailable` 0, p95 666 ms.
 - Edge Functions dideploy:
   - `parse-transaction` (update `parse-v4` + retry selektif/timeout 6 dtk,
     lalu wallet rules Fase 4, 2026-12-18),
